@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.linuxautoclicker.App</id>
+  <name>linuxautoclicker</name>
+  <summary>Wayland autoclicker and visual macro editor</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.linuxautoclicker">
+    <name>linuxautoclicker contributors</name>
+  </developer>
+  <url type="homepage">https://github.com/linuxautoclicker/linuxautoclicker</url>
+  <description>
+    <p>
+      Configure repeated clicks, record physical input devices, and edit safe,
+      portable visual macros on Wayland desktops.
+    </p>
+    <p>
+      linuxautoclicker uses capability-aware playback, portal global shortcuts,
+      absolute coordinates, and immediate emergency cancellation.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.linuxautoclicker.App.desktop</launchable>
+  <provides>
+    <binary>linuxautoclicker</binary>
+    <mediatype>application/x-linuxautoclicker-script</mediatype>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-07-30"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

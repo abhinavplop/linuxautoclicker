@@ -1,0 +1,28 @@
+pkgname=linuxautoclicker
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Capability-aware Wayland autoclicker and visual macro editor'
+arch=('x86_64' 'aarch64')
+url='https://github.com/linuxautoclicker/linuxautoclicker'
+license=('MIT')
+depends=('qt6-base' 'libevdev' 'libxkbcommon' 'wdotool>=0.5.3')
+makedepends=('cmake' 'ninja')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=ON
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
+

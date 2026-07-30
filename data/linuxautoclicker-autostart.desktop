@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=linuxautoclicker
+Comment=Start linuxautoclicker in the background
+Exec=linuxautoclicker --background
+Icon=org.linuxautoclicker.App
+Terminal=false
+X-GNOME-Autostart-enabled=true
+Hidden=false
+

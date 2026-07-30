@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=linuxautoclicker
+Comment=Wayland autoclicker and visual macro editor
+Exec=linuxautoclicker --show
+Icon=org.linuxautoclicker.App
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=autoclicker;automation;macro;Wayland;
+MimeType=application/x-linuxautoclicker-script;
+StartupWMClass=org.linuxautoclicker.App
+

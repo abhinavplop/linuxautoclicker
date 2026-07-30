@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linuxautoclicker.org/schema/lac-script-v1.json",
+  "title": "linuxautoclicker macro",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "uuid",
+    "name",
+    "description",
+    "created_at",
+    "updated_at",
+    "hotkey",
+    "playback",
+    "captured_layout",
+    "actions"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "uuid": {"type": "string", "format": "uuid"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "description": {"type": "string"},
+    "hotkey": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "playback": {
+      "type": "object",
+      "required": ["until_stopped", "repeat_count", "speed"],
+      "properties": {
+        "until_stopped": {"type": "boolean"},
+        "repeat_count": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "speed": {"type": "number", "exclusiveMinimum": 0.01, "maximum": 100}
+      },
+      "additionalProperties": false
+    },
+    "captured_layout": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/screen"}
+    },
+    "actions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/action"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "screen": {
+      "type": "object",
+      "required": ["id", "geometry", "scale"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "geometry": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "number"},
+            {"type": "number"},
+            {"type": "number", "exclusiveMinimum": 0},
+            {"type": "number", "exclusiveMinimum": 0}
+          ],
+          "items": false
+        },
+        "scale": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "screen_id",
+        "x",
+        "y",
+        "recorded_geometry",
+        "recorded_scale",
+        "resolved"
+      ],
+      "properties": {
+        "screen_id": {"type": "string", "minLength": 1},
+        "x": {"type": "number", "minimum": 0},
+        "y": {"type": "number", "minimum": 0},
+        "recorded_geometry": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "number"},
+            {"type": "number"},
+            {"type": "number", "exclusiveMinimum": 0},
+            {"type": "number", "exclusiveMinimum": 0}
+          ],
+          "items": false
+        },
+        "recorded_scale": {"type": "number", "exclusiveMinimum": 0},
+        "resolved": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "duration_ms"],
+          "properties": {
+            "type": {"const": "delay"},
+            "duration_ms": {"type": "integer", "minimum": 0, "maximum": 86400000}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "position"],
+          "properties": {
+            "type": {"const": "pointer_move"},
+            "position": {"$ref": "#/$defs/position"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "button", "position"],
+          "properties": {
+            "type": {
+              "enum": [
+                "mouse_click",
+                "mouse_double_click",
+                "mouse_down",
+                "mouse_up"
+              ]
+            },
+            "button": {"type": "integer", "minimum": 1, "maximum": 32},
+            "position": {"$ref": "#/$defs/position"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "dx", "dy", "position"],
+          "properties": {
+            "type": {"const": "scroll"},
+            "dx": {"type": "number"},
+            "dy": {"type": "number"},
+            "position": {"$ref": "#/$defs/position"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "chord"],
+          "properties": {
+            "type": {"enum": ["key_press", "key_down", "key_up"]},
+            "chord": {"type": "string", "minLength": 1, "maxLength": 256}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "text", "character_delay_ms"],
+          "properties": {
+            "type": {"const": "type_text"},
+            "text": {"type": "string", "minLength": 1, "maxLength": 1000000},
+            "character_delay_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "count", "actions"],
+          "properties": {
+            "type": {"const": "repeat"},
+            "count": {"type": "integer", "minimum": 1, "maximum": 100000},
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"$ref": "#/$defs/action"}
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
