@@ -5,6 +5,20 @@ It provides configurable clicking, a visual and portable macro format,
 physical-device recording, portal hotkeys, emergency cancellation, and
 capability-aware diagnostics. It never executes macro-provided shell commands.
 
+
+<img width="946" height="371" alt="image" src="https://github.com/user-attachments/assets/c3cb5a84-a753-42fe-857e-6aea0e67e98d" />
+
+## To record a macro
+
+- Go to Recorder tab
+- Select input backend (Physical device selection from the libevdev is more reliable)
+- Select recording parameters
+- Then start with the button or the hotkey
+- After the recording is complete you can go to the Macros tab and configure a hotkey or run as is
+
+<img width="929" height="614" alt="image" src="https://github.com/user-attachments/assets/1c54503a-d3eb-4cd3-9146-db5a2b6a1ab3" />
+
+
 ## Requirements
 
 - CMake 3.24+, a C++20 compiler
@@ -29,6 +43,8 @@ For an unpackaged development run, use:
 The wrapper starts the binary directly from `build/` and does not install
 anything. Set `LAC_BUILD_DIR` if the build directory has a different name. Use
 `--help` for the compositor-bindable command-line interface.
+
+
 
 ### Hyprland hotkeys
 
